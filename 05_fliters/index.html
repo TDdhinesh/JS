@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="searchkey">
+    <div id="result"></div>
+
+    <script>
+        let names = ['Dhinesh', 'Rajesh', 'Hari', 'Vicky'];
+
+        document.getElementById("searchkey").addEventListener("keyup", ()=>{
+            document.getElementById("result").innerHTML="";
+            let search = document.getElementById("searchkey").value.toLowerCase();
+
+        let newname =    names.filter(item => {
+                return item.toLowerCase().includes(search);
+            });
+        newname.forEach(item2 =>{
+            document.getElementById("result").innerHTML += `<h1>${item2}</h1>`;
+        });
+        
+        })
+    </script>
+</body>
+</html>

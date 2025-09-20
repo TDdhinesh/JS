@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="inputtask">
+    <button id="addtask">add</button>
+
+    <input type="text" id="search">
+    <button id="clear">Clear</button>
+    <button id="clear2">Clear2</button>
+
+
+    <div id="result"></div>
+
+    <script>
+        let task= JSON.parse(localStorage.getItem('task'))|| [];
+        let result= document.querySelector("#result");
+
+        function renderTask(array){
+            result.innerHTML ='';
+
+            array.forEach(item =>{
+                let divElement = document.createElement('div')
+                divElement.innerHTML +=`<h1><input type="checkbox"  ${item.isCompleted ? "checked" : ""}>${item.name} ${item.isCompleted ? "- Completed": ""}</h1><button >Delete</button>`;
+
+                divElement.querySelector('input').addEventListener("change",()=>{
+                    toggle(item.id);
+                })
+
+                divElement.querySelector("button").addEventListener("click",()=>{
+                    deleteTask(item.id);
+                })
+
+                result.appendChild(divElement);
+            })
+
+        }
+
+        renderTask(task);
+
+        document.getElementById("clear").addEventListener("click",()=>{
+        localStorage.clear();
+        task =[];
+        renderTask(task)
+        })
+
+        document.getElementById("clear2").addEventListener("click",()=>{
+            task=[];
+            localStorage.removeItem("task");
+            renderTask(task);
+        })
+        
+        document.getElementById("addtask").addEventListener("click", ()=>{
+            let value = document.getElementById("inputtask").value;
+            let obj = {id: Date.now(),name:value, isCompleted:false};
+
+            // push the inputs
+            task.push(obj);
+            localStorage.setItem("task",JSON.stringify(task));
+            renderTask(task);
+        })
+
+        // search
+        document.getElementById("search").addEventListener("keyup", ()=>{
+            let searchInput = document.getElementById('search').value;
+            let searchArray = task.filter(item =>{
+                 return item.name.includes(searchInput);
+
+            } )
+            
+            renderTask(searchArray);
+
+        })
+
+        // deleteTask
+        function deleteTask(taskId){
+           task = task.filter(item =>item.id != taskId) ;
+            localStorage.setItem("task",JSON.stringify(task));
+
+           renderTask(task)
+        }
+
+        // toggle
+        function toggle(taskId){
+            task = task.map(item =>{
+                if(taskId == item.id){
+                    item.isCompleted = !item.isCompleted;
+                    return item;
+                }
+                else{
+                    return item;
+                }
+            })
+            localStorage.setItem("task",JSON.stringify(task));
+
+            renderTask(task)
+        }
+    </script>
+</body>
+</html>

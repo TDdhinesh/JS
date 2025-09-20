@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="firstname">
+    <input type="text" id="lastname">
+    <Button id="join">Join</Button>
+    <div id="output"></div>
+
+    <script>
+        let joinbtn = document.getElementById('join');
+        
+
+        joinbtn.addEventListener('click', function (){
+            let firstname = document.getElementById('firstname').value;
+        let lastname = document.getElementById('lastname').value;
+        let output=document.getElementById('output');
+        if(firstname === "" || lastname === ""){
+            output.innerHTML = "Check the Inputs"
+        } else {
+            output.innerHTML = `${firstname} ${lastname}`;
+            console.log("working");
+        }
+            
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="number" id="number">
+    <button id="runbtn">Run</button>
+    <div id="output"></div>
+    <script>
+        document.getElementById('runbtn').addEventListener("click", function () {
+                document.getElementById("output").innerHTML = '';
+
+            let input = parseInt(document.getElementById("number").value) ;
+            let start= 1;
+            while( start <= input){
+                document.getElementById("output").innerHTML += `<h5> ${start} run </h5>`;
+                start++;
+            } 
+                document.getElementById("output").innerHTML += '<h5> You Won </h5>';
+
+            
+        })
+    </script>
+</body>
+</html>

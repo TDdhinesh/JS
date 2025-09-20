@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="change">Change</button>
+    <p id="para1">para 1</p>
+    <p>para 2</p>
+    <p>para 3</p>
+
+    <script>
+        console.log(document.getElementById('para1').innerHTML)
+        // debugger
+        // document.getElementById('para1').innerHTML= "Para -F"
+        function change(){
+            document.getElementById('para1').innerHTML='Para -F'
+        }
+
+        document.getElementById("change").onclick = function (){
+            console.log("working");
+        }
+        // addEventListener
+        const button =  document.getElementById("change");
+       button.addEventListener("click", function(){
+            change();
+        })
+        
+    </script>
+</body>
+</html>

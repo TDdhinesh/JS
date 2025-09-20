@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="taskInput">
+    <button id="addTask">ADD</button>
+    <input type="text" id="search">
+    <div id="result"></div>
+
+    <script>
+        let task=[];
+        let resultelement = document.getElementById('result');
+
+        function renderTask(array){
+             // result the array
+            resultelement.innerHTML='';
+            
+            array.forEach((item,index)=>{
+            resultelement.innerHTML +=`<h1>${item}</h1><button onclick="deletetask(${index})">Delete</button>`
+
+            })
+        }
+
+        document.getElementById("addTask").addEventListener("click", ()=>{
+            // get the task
+            let value = document.getElementById("taskInput").value;
+
+            // add the task inside the array
+            task.push(value);
+
+           
+
+            renderTask(task);
+        });
+
+        function deletetask(index){
+            task.splice(index,1);
+
+             renderTask(task);
+        }
+
+        document.getElementById("search").addEventListener('keyup',()=>{
+
+            let searchValue =document.getElementById("search").value.toLowerCase();
+            let searchInput= task.filter(item=>{
+               return item.toLowerCase().includes(searchValue);
+            });
+
+            renderTask(searchInput);
+        })
+    </script>
+</body>
+</html>

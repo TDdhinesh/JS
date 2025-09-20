@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="result"></div>
+
+    <script>
+        let number =[1, 2, 3, 4, 5 ];
+
+        let newnumber = number.map(item =>{
+            // forEach alternate
+            document.getElementById('result').innerHTML +=`<p>${item *10 }</p>`;
+            // return new arry also
+            return item *10;
+        })
+        console.log(newnumber);
+    </script>
+</body>
+</html>
